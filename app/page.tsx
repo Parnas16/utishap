@@ -19,7 +19,14 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [cameraOn, setCameraOn] = useState(false);
 
+  const [facingMode, setFacingMode] = useState<"user" | "environment">(
+    "environment"
+  );
+
   const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  /* ---------- CAMERA FUNCTIONS ---------- */
 
   const startCamera = async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -28,13 +35,46 @@ export default function Home() {
     }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: facingMode },
+      });
+
+      streamRef.current = stream;
+
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
       }
+
       setCameraOn(true);
     } catch (error) {
       alert("Please allow camera permission.");
+    }
+  };
+
+  const switchCamera = async () => {
+    const newMode = facingMode === "user" ? "environment" : "user";
+    setFacingMode(newMode);
+
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: newMode },
+      });
+
+      streamRef.current = stream;
+
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+    } catch (error) {
+      alert("Unable to switch camera.");
     }
   };
 
@@ -58,6 +98,8 @@ export default function Home() {
       }
     }, "image/jpeg");
   };
+
+  /* ---------- ANALYZE ---------- */
 
   const handleAnalyze = async () => {
     if (!file) {
@@ -86,7 +128,7 @@ export default function Home() {
     setLoading(false);
   };
 
-  /* -------- Conversion Logic (UNCHANGED) -------- */
+  /* ---------- CONVERSIONS ---------- */
 
   const convertNitrite = (value: string) => {
     if (value?.toLowerCase() === "positive") return 100;
@@ -123,7 +165,7 @@ export default function Home() {
       ]
     : [];
 
-  /* -------- Download Report (UNCHANGED) -------- */
+  /* ---------- REPORT DOWNLOAD ---------- */
 
   const downloadReport = () => {
     if (!result) return;
@@ -159,15 +201,10 @@ Generated on: ${new Date().toLocaleString()}
     URL.revokeObjectURL(url);
   };
 
-  /* -------- NEW: Format Guidance Into Bullet Points -------- */
-
   const formatGuidance = (text: string) => {
     if (!text) return [];
 
-    // Split numbered suggestions
-    return text
-      .split(/\d\.\s/)
-      .filter((item) => item.trim() !== "");
+    return text.split(/\d\.\s/).filter((item) => item.trim() !== "");
   };
 
   return (
@@ -175,6 +212,7 @@ Generated on: ${new Date().toLocaleString()}
       <div className="max-w-4xl mx-auto px-6 py-20 space-y-16">
 
         {/* HEADER */}
+
         <div className="text-center space-y-4">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-pink-600">
             UTISHAP
@@ -184,7 +222,8 @@ Generated on: ${new Date().toLocaleString()}
           </p>
         </div>
 
-        {/* UPLOAD SECTION (UNCHANGED) */}
+        {/* UPLOAD */}
+
         <div className="bg-white shadow-xl border border-pink-200 p-10 rounded-3xl space-y-6">
 
           <h2 className="text-xl font-semibold text-gray-800">
@@ -199,18 +238,32 @@ Generated on: ${new Date().toLocaleString()}
           </button>
 
           {cameraOn && (
-            <div className="text-center space-y-3">
+            <div className="text-center space-y-4">
+
               <video
                 ref={videoRef}
                 autoPlay
+                playsInline
                 className="w-64 mx-auto rounded-2xl shadow-md"
               />
-              <button
-                onClick={capturePhoto}
-                className="bg-pink-500 text-white px-4 py-2 rounded-xl shadow-md hover:bg-pink-600 transition"
-              >
-                Capture Photo
-              </button>
+
+              <div className="flex justify-center gap-4">
+
+                <button
+                  onClick={capturePhoto}
+                  className="bg-pink-500 text-white px-4 py-2 rounded-xl shadow-md hover:bg-pink-600 transition"
+                >
+                  Capture
+                </button>
+
+                <button
+                  onClick={switchCamera}
+                  className="bg-gray-600 text-white px-4 py-2 rounded-xl shadow-md hover:bg-gray-700 transition"
+                >
+                  Switch Camera
+                </button>
+
+              </div>
             </div>
           )}
 
@@ -243,9 +296,11 @@ Generated on: ${new Date().toLocaleString()}
           >
             {loading ? "Analyzing..." : "Analyze Strip"}
           </button>
+
         </div>
 
         {/* RESULTS */}
+
         {result && (
           <div className="bg-white shadow-xl border border-pink-200 p-10 rounded-3xl space-y-10">
 
@@ -259,7 +314,6 @@ Generated on: ${new Date().toLocaleString()}
               <ResultCard title="pH" value={result.ph} />
             </div>
 
-            {/* GRAPH (UNCHANGED) */}
             <div className="h-52 max-w-xl mx-auto">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
@@ -279,7 +333,6 @@ Generated on: ${new Date().toLocaleString()}
               </ResponsiveContainer>
             </div>
 
-            {/* RISK */}
             <div className="text-center space-y-2">
               <p className="text-xl font-semibold">
                 Risk Level: {result.risk_level}
@@ -289,7 +342,6 @@ Generated on: ${new Date().toLocaleString()}
               </p>
             </div>
 
-            {/* EXPLANATION (Improved Display) */}
             <div>
               <h3 className="text-lg font-semibold mb-3">
                 Clinical Explanation
@@ -299,7 +351,6 @@ Generated on: ${new Date().toLocaleString()}
               </div>
             </div>
 
-            {/* GUIDANCE (Now Bullet Points) */}
             <div>
               <h3 className="text-lg font-semibold mb-3">
                 Recommendations
@@ -325,6 +376,7 @@ Generated on: ${new Date().toLocaleString()}
 
           </div>
         )}
+
       </div>
     </main>
   );
