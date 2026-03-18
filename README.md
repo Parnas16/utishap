@@ -1,73 +1,135 @@
-# Utishap
+# UTISHAP
 
-## Overview
+### Urinary Tract Infection Sanitary Health Alert Patch
 
-Utishap is a web-based application developed to provide an interactive and user-friendly platform for handling user inputs and displaying results dynamically. The project focuses on building a functional interface with backend integration.
-
----
-
-## Features
-
-* User input handling
-* Dynamic data processing
-* Interactive web interface
-* Backend integration for functionality
+UTISHAP is a wearable diagnostic system designed for early detection of urinary tract infections (UTIs) using a combination of **chemical biosensing and AI-based analysis**. The system integrates a smart diagnostic patch into a sanitary pad to enable **passive, real-time health monitoring**.
 
 ---
 
-## Technologies Used
+## Core Technology
 
-* Python
-* Flask
-* HTML
-* CSS
-* JavaScript
+UTISHAP is built on the integration of three key technologies:
 
----
+### 1. Paper-Based Microfluidic Biosensing
 
-## Project Structure
-
-```id="x9y2pw"
-utishap/
-│
-├── static/          # CSS and JavaScript files
-├── templates/       # HTML pages
-├── app.py           # Main backend application
-└── README.md
-```
+* Uses microfluidic channels to guide urine flow across sensing zones
+* Operates without electricity using capillary action
+* Enables controlled and uniform distribution of fluid
 
 ---
 
-## How to Run
+### 2. Multi-Analyte Chemical Detection
 
-1. Clone the repository
+The patch contains three chemically isolated sensing pads:
 
-```id="n9r2a1"
-git clone https://github.com/your-username/utishap.git
-cd utishap
-```
+* **Nitrite Sensor**
+  Detects bacterial activity associated with UTIs
 
-2. Install dependencies
+* **Leukocyte Sensor**
+  Identifies presence of white blood cells indicating infection
 
-```id="p6d4s8"
-pip install -r requirements.txt
-```
+* **pH Sensor**
+  Measures acidity/alkalinity to support diagnosis
 
-3. Run the application
-
-```id="d2k8qz"
-python app.py
-```
-
-
-## Output
-
-* Accepts user input through the interface
-* Processes input using backend logic
-* Displays results dynamically on the webpage
+Each pad produces a **colorimetric reaction** within 1–5 minutes.
 
 ---
 
-## Author
+### 3. AI-Based Digital Interpretation
 
-Parna Sree
+* Mobile app captures the image of the patch
+* Image processing extracts color intensity from each pad
+* AI model analyzes patterns and predicts infection risk
+* Eliminates human error in manual color interpretation
+
+---
+
+## System Workflow
+
+### Step 1: Integration into Wearable
+
+The diagnostic patch is embedded within a sanitary pad in the urine-contact region.
+
+---
+
+### Step 2: Passive Fluid Flow
+
+During usage:
+
+* Urine is absorbed into the pad
+* Microfluidic channels guide fluid to sensing zones
+* Each zone receives controlled exposure
+
+---
+
+### Step 3: Chemical Reaction
+
+* Nitrite, leukocyte, and pH pads react independently
+* Each produces a visible color change
+* Reaction stabilizes without external power
+
+---
+
+### Step 4: Image Capture
+
+* User removes the patch
+* Scans it using a mobile application
+* Image is preprocessed for analysis
+
+---
+
+### Step 5: AI-Based Analysis
+
+* Color values are extracted from each segment
+* Features are mapped to infection indicators
+* Model generates a **risk score**
+
+---
+
+### Step 6: Output and Feedback
+
+* Displays result: Normal / Possible Infection / High Risk
+* Provides health suggestions and recommendations
+* Stores historical data for tracking
+
+---
+
+## Key Technical Advantages
+
+* Passive operation with no electronics required in patch
+* Controlled multi-zone sensing improves accuracy
+* AI-assisted interpretation reduces human error
+* Low-cost, scalable paper-based design
+* Real-time analysis with mobile integration
+
+---
+
+## Technology Stack
+
+### Hardware Layer
+
+* Paper-based microfluidic substrate
+* Chemically reactive sensing pads
+
+### Software Layer
+
+* Mobile application
+* Image processing algorithms (OpenCV or similar)
+* AI/ML model for classification
+
+---
+
+## Innovation Highlights
+
+* Combines **biosensing + AI + wearable design**
+* Converts chemical reactions into digital health insights
+* Enables continuous monitoring without active user effort
+* Bridges gap between lab testing and at-home diagnostics
+
+---
+
+## Conclusion
+
+UTISHAP leverages microfluidics, chemical sensing, and artificial intelligence to create a **smart, passive diagnostic system**. It transforms traditional UTI detection into a **seamless, automated, and technology-driven healthcare solution**.
+
+---
