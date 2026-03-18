@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Utishap
 
-## Getting Started
+## Overview
 
-First, run the development server:
+Utishap is a web-based application developed to provide an interactive and user-friendly platform for handling user inputs and displaying results dynamically. The project focuses on building a functional interface with backend integration.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Features
+
+* User input handling
+* Dynamic data processing
+* Interactive web interface
+* Backend integration for functionality
+
+---
+
+## Technologies Used
+
+* Python
+* Flask
+* HTML
+* CSS
+* JavaScript
+
+---
+
+## Project Structure
+
+```id="x9y2pw"
+utishap/
+│
+├── static/          # CSS and JavaScript files
+├── templates/       # HTML pages
+├── app.py           # Main backend application
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Clone the repository
 
-## Learn More
+```id="n9r2a1"
+git clone https://github.com/your-username/utishap.git
+cd utishap
+```
 
-To learn more about Next.js, take a look at the following resources:
+2. Install dependencies
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```id="p6d4s8"
+pip install -r requirements.txt
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Run the application
 
-## Deploy on Vercel
+```id="d2k8qz"
+python app.py
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Output
+
+* Accepts user input through the interface
+* Processes input using backend logic
+* Displays results dynamically on the webpage
+
+---
+
+## Author
+
+Parna Sree
